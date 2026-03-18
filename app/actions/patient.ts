@@ -7,12 +7,13 @@ import { clerkClient } from "@clerk/nextjs/server"
 export async function createNewPatient(data:any,pid:string){
     try{
         const validateData=PatientFormSchema.safeParse(data)
+        console.log("Validation Result:", validateData);
         if(!validateData.success){
             return{
                 success:false,
                 error:true,
                 msg: "Enter all required fields"
-            }
+            };
         }
         const patientData=validateData.data
         let patient_id=pid

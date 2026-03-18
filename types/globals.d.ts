@@ -7,7 +7,7 @@ export type Roles = Role
 declare global {
   interface CustomJwtSessionClaims {
     metadata: {
-      role?: Roles
+      role?: string
     }
   }
 }

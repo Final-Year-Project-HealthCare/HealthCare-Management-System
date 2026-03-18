@@ -22,6 +22,7 @@ CREATE TYPE "PaymentStatus" AS ENUM ('PAID', 'UNPAID', 'PART');
 -- CreateTable
 CREATE TABLE "Patient" (
     "id" TEXT NOT NULL,
+    "user_id" TEXT,
     "first_name" TEXT NOT NULL,
     "last_name" TEXT NOT NULL,
     "date_of_birth" TIMESTAMP(3) NOT NULL,
@@ -259,6 +260,7 @@ CREATE TABLE "Services" (
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Patient_email_key" ON "Patient"("email");
+CREATE UNIQUE INDEX "Patient_user_id_key" ON "Patient"("user_id");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Doctor_email_key" ON "Doctor"("email");

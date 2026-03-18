@@ -4,6 +4,7 @@ import { FormField, FormItem, FormLabel, FormControl, FormMessage } from './ui/f
 import { Input } from './ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Checkbox } from './ui/checkbox';
+import { Textarea } from './ui/textarea';
 
 interface InputProps{
     type:'input' | 'select' | 'textarea' | 'checkbox' | 'switch' | 'radio';
@@ -62,9 +63,19 @@ const RenderInput = ({field,props}:{field:any; props: InputProps}) => {
                     <p className="text-sm text-muted-foreground">{props.placeholder}</p>
                     </div>
                 </div>
-            )
+            );
+
+            case "textarea":
+                return(
+                    <FormControl>
+                        <Textarea
+                        type={props.inputType}
+                        placeholder={props.placeholder}
+                        {...field}></Textarea>
+                    </FormControl>
+                );
     }
-}
+};
 
 const CustomInput = (props:InputProps) => {
     const {name,label,control,type}=props;
